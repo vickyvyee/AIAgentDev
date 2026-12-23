@@ -66,21 +66,21 @@ record_unknown_question_json = {
 tools = [
     {"type": "function", "function": record_user_details_json},
     {"type": "function", "function": record_unknown_question_json},
-]
+]  # list，用于传递给OpenAI的模型
 
 tool_map = {
     "record_user_details": record_user_details,
     "record_unknown_question": record_unknown_question,
-}
+} # dictionary，用于将工具名称映射到实际的工具函数
 
 
 def handle_tool_calls(tool_calls):
     results = []
     for tool_call in tool_calls:
-        tool_name = tool_call.function.name
+        tool_name = tool_call.function.name #工具名称-字符串
         arguments = json.loads(tool_call.function.arguments)
         print(f"Tool called: {tool_name}", flush=True)
-        tool = tool_map.get(tool_name)
+        tool = tool_map.get(tool_name) # 工具名称，从字符串转化为函数对象
         result = tool(**arguments) if tool else "Unknown tool: " + tool_name
         results.append(
             {"role": "tool", "content": json.dumps(result), "tool_call_id": tool_call.id}

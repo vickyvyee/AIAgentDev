@@ -135,6 +135,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.venv_wsl/
 
 # Spyder project settings
 .spyderproject
@@ -217,3 +218,12 @@ memory.db
 6_mcp/playwright_check.png
 6_mcp/frontend/node_modules/
 6_mcp/frontend/*.tsbuildinfo
+
+# 忽略所有同学贡献的代码和参考样例
+**/community_contributions/
+**/community_contribution/
+**/reference/
+
+# 忽略其他不打算备份的大文件/虚拟环境
+.venv_wsl/
+

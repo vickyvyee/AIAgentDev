@@ -23,7 +23,7 @@ CSS = """
   --twin-border-strong: #3a3a44;
   --twin-text: #ececef;
   --twin-muted: #8c8c95;
-}
+}  /* 1 定义CSS变量，用于设置主题颜色*/
 
 /* Light mode: Gradio adds `.dark` to <body> when dark; absence = light.
    Only the neutral palette flips — gold/blue/purple accents stay identical. */
@@ -35,14 +35,18 @@ body:not(.dark) {
   --twin-border-strong: #b8b8c0;
   --twin-text: #1a1a20;
   --twin-muted: #6a6a72;
-}
+} /*2 定义Light模式下的CSS变量 */
 
-footer, .built-with, .show-api, .api-docs { display: none !important; }
+footer, .built-with, .show-api, .api-docs { display: none !important; } 
+/*3 隐藏默认元素*/
+/*去掉页脚、“Built with Gradio”、API 文档等默认 UI，让页面更干净。*/
 
-html, body, gradio-app { background: var(--twin-bg) !important; }
+html, body, gradio-app { background: var(--twin-bg) !important; } /*4 设置背景颜色*/
 
 /* ---------- Stable layout ---------- */
-.gradio-container {
+/*5 设置容器样式*/
+/* 把整个应用限制在 880px 宽并居中，避免宽屏下拉伸太开。.main、.contain、.wrap 也强制 width: 100%、min-width: 0，防止内部元素撑破布局。* { min-width: 0; } 是常见的防溢出技巧（Flex 子元素默认 min-width: auto 会导致内容撑宽）。*/
+.gradio-container { 
   background: var(--twin-bg) !important;
   color: var(--twin-text) !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
@@ -351,6 +355,25 @@ button[variant="primary"] svg {
   .gradio-container h1 { font-size: 22px !important; }
 }
 """
+
+# 4 JS 代码，用于设置页面标题、焦点输入、文本区域监听等功能的实现
+# JS = """...""" 是一段 JavaScript，作为字符串传给 launch(js=JS)，Gradio 会把它作为函数执行。它是一个箭头函数：
+# 做的事情：
+
+# 1 设置页面标题为 Digital Twin。
+
+# 2自动聚焦输入框：找到页面上所有 textarea，聚焦最后一个（消息输入框），延迟 300ms 执行，等界面渲染完。
+
+# 3监听输入框重新启用：
+# watchTextarea 给每个 textarea 打标记 data-twinWatched，避免重复绑定。
+# 用 MutationObserver 监听该 textarea 的 disabled / readonly 属性变化。
+# 当它从“禁用/只读”变为“可用”时（也就是助手回答完毕、输入框重新开放），自动 focus()。
+
+# 4 持续扫描新出现的 textarea：
+# 延迟 500ms 先扫一次；
+# 再用 MutationObserver 监听 document.body 的子节点变化（childList: true, subtree: true），一旦 DOM 变化就重新扫描，给新出现的 textarea 绑定监听。
+
+# 这样做的目的是：Gradio 在助手回复期间会禁用输入框，回复完再启用；这段脚本确保每次启用后光标自动回到输入框，提升聊天体验。*/
 
 JS = """
 () => {

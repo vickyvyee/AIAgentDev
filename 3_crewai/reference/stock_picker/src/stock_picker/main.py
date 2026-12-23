@@ -19,8 +19,9 @@ def run():
     """
     inputs = {
         'sector': 'Technology',
-        "current_date": str(datetime.now().date())
+        "current_date": str(datetime.now().date)
     }
+    print("DEBUG inputs:", inputs)
 
 
     try:
